@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حياتك الصحية | البوابة الرسمية للتوعية الصحية لطلبة المدارس والشباب</title>
+  <!-- خط Cairo العربي الرسمي من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- تحميل Tailwind CSS للتنسيق السريع والمتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Tahoma', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* تنسيقات مخصصة للحركات السلسة وشريط التمرير */
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeSlideIn 0.35s ease-out forwards;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nav-link.active {
+      background-color: #15803d;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+    }
+
+    .cup-btn {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cup-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- الشريط العلوي الرسمي للمدرسة والمبادرة -->
+  <div class="bg-brand-900 text-white text-xs sm:text-sm py-2 px-4 border-b border-brand-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="font-semibold">مبادرة التوعية الصحية المدرسية — مدرسة حرثا الثانوية الشاملة للبنات</span>
+      </div>
+      <div class="text-brand-200 font-medium hidden sm:block">
+        الفئة المستهدفة: طلبة المدارس والشباب
+      </div>
+    </div>
+  </div>
+
+  <!-- شريط التنقل الرئيسي (Header & Navbar) -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- الشعار الرسمي -->
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-right focus:outline-none group">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-700 to-brand-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <!-- أيقونة شعار حياتك الصحية SVG -->
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              <path d="M8 11h2.5l1.5-3 2 6 1.5-3H18" stroke="#ecfdf5" stroke-width="2" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-xl sm:text-2xl font-black text-brand-900 tracking-tight">حياتك الصحية</span>
+            <span class="block text-xs font-semibold text-slate-500">بوابة نمط الحياة الصحية المتوازنة</span>
+          </div>
+        </button>
+
+        <!-- روابط التنقل لسطح المكتب -->
+        <nav class="hidden lg:flex items-center gap-1.5" aria-label="القائمة الرئيسية">
+          <button type="button" data-page="home" onclick="navigateTo('home')" class="nav-link active px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all">
+            الرئيسية
+          </button>
+          <button type="button" data-page="nutrition" onclick="navigateTo('nutrition')" class="nav-link px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all">
+            التغذية السليمة
+          </button>
+          <button type="button" data-page="fitness" onclick="navigateTo('fitness')" class="nav-link px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all">
+            النشاط البدني
+          </button>
+          <button type="button" data-page="habits" onclick="navigateTo('habits')" class="nav-link px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all">
+            العادات الصحية
+          </button>
+          <button type="button" data-page="help" onclick="navigateTo('help')" class="nav-link px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-all">
+            مساعدة واستفسارات
+          </button>
+        </nav>
+
+        <!-- زر القائمة للهواتف والأجهزة اللوحية -->
+        <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-3 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="فتح القائمة">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- قائمة الهاتف المنسدلة -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 space-y-1.5">
+        <button type="button" data-page="home" onclick="navigateTo('home')" class="nav-link active w-full text-right px-4 py-3 rounded-xl text-sm font-bold text-slate-700">
+          🏠 الرئيسية
+        </button>
+        <button type="button" data-page="nutrition" onclick="navigateTo('nutrition')" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-bold text-slate-700">
+          🥗 التغذية السليمة
+        </button>
+        <button type="button" data-page="fitness" onclick="navigateTo('fitness')" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-bold text-slate-700">
+          🏃‍♀️ النشاط البدني
+        </button>
+        <button type="button" data-page="habits" onclick="navigateTo('habits')" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-bold text-slate-700">
+          😴 العادات الصحية
+        </button>
+        <button type="button" data-page="help" onclick="navigateTo('help')" class="nav-link w-full text-right px-4 py-3 rounded-xl text-sm font-bold text-slate-700">
+          💬 مساعدة واستفسارات
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي المتغير حسب الصفحة -->
+  <main class="flex-grow">
+
+    <!-- ========================================================= -->
+    <!-- الصفحة 1: الرئيسية (HOME)                                  -->
+    <!-- ========================================================= -->
+    <section id="page-home" class="page-section active">
+      <!-- قسم الواجهة الترحيبية (Hero Banner) -->
+      <div class="bg-gradient-to-bl from-brand-900 via-brand-800 to-brand-700 text-white py-12 sm:py-16 px-4 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-brand-100">
+              <span>✨ نحو جيل مدرسي صحي، نشيط، ومتوازن</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">
+              ابدأ رحلتك نحو <span class="text-emerald-300">حياتك الصحية</span> بخطوات يومية بسيطة
+            </h1>
+            <p class="text-base sm:text-lg text-brand-100 leading-relaxed max-w-2xl">
+              بوابة تعليمية وتوعوية شاملة صُمّمت خصيصاً لطلبة المدارس والشباب؛ لنشر الوعي حول التغذية السليمة، تشجيع النشاط البدني المنتظم، وترسيخ العادات اليومية الصحية.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" onclick="navigateTo('nutrition')" class="px-6 py-3.5 rounded-xl bg-white text-brand-900 font-extrabold text-sm sm:text-base shadow-lg hover:bg-brand-50 transition-all">
+                استكشف التغذية السليمة
+              </button>
+              <button type="button" onclick="navigateTo('fitness')" class="px-6 py-3.5 rounded-xl bg-brand-700/80 border border-white/30 text-white font-bold text-sm sm:text-base hover:bg-brand-600 transition-all">
+                ابدأ تمرين الـ 30 ثانية
+              </button>
+            </div>
+          </div>
+
+          <!-- رسم توضيحي رسمي لنمط الحياة الصحية (SVG) -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 w-full max-w-md shadow-2xl">
+              <svg viewBox="0 0 360 280" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="180" cy="140" r="115" fill="#ecfdf5" fill-opacity="0.14" />
+                <circle cx="180" cy="140" r="85" fill="#10b981" fill-opacity="0.22" />
+                <!-- بطاقة قلب الصحة المركزية -->
+                <rect x="115" y="75" width="130" height="130" rx="28" fill="#ffffff" />
+                <path d="M180 168l-28-25.5C136 128 126 118.8 126 107.5 126 98.2 133.2 91 142.5 91c5.2 0 10.2 2.4 13.5 6.3 3.3-3.9 8.3-6.3 13.5-6.3 9.3 0 16.5 7.2 16.5 16.5 0 11.3-10 20.5-26 35L180 168z" fill="#15803d" transform="translate(24, 8) scale(0.85)" />
+                <text x="180" y="182" text-anchor="middle" fill="#14532d" font-family="Cairo, sans-serif" font-weight="900" font-size="16">حياتك الصحية</text>
+                <!-- أيقونة غذاء (أعلى اليمين) -->
+                <g transform="translate(250, 35)">
+                  <rect width="68" height="68" rx="18" fill="#ffffff" />
+                  <circle cx="34" cy="36" r="15" fill="#ef4444" />
+                  <path d="M34 21 Q39 13 45 16" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round" />
+                </g>
+                <!-- أيقونة ماء (أسفل اليمين) -->
+                <g transform="translate(250, 175)">
+                  <rect width="68" height="68" rx="18" fill="#ffffff" />
+                  <path d="M34 16 C34 16 20 33 20 43 A14 14 0 0 0 48 43 C48 33 34 16 34 16 Z" fill="#0ea5e9" />
+                </g>
+                <!-- أيقونة رياضة (أعلى اليسار) -->
+                <g transform="translate(42, 35)">
+                  <rect width="68" height="68" rx="18" fill="#ffffff" />
+                  <rect x="16" y="31" width="36" height="6" rx="3" fill="#475569" />
+                  <rect x="12" y="22" width="8" height="24" rx="4" fill="#10b981" />
+                  <rect x="48" y="22" width="8" height="24" rx="4" fill="#10b981" />
+                </g>
+                <!-- أيقونة نوم (أسفل اليسار) -->
+                <g transform="translate(42, 175)">
+                  <rect width="68" height="68" rx="18" fill="#ffffff" />
+                  <path d="M40 20 A15 15 0 1 0 50 42 A12 12 0 1 1 40 20 Z" fill="#6366f1" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- بطاقات الرسالة، الهدف، والفئة المستهدفة -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-black text-xl mb-4">🎯</div>
+            <h2 class="text-lg font-extrabold text-slate-900 mb-2">الهدف العام للموقع</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              نشر التوعية حول التغذية السليمة، تشجيع النشاط البدني، وتقديم نصائح وعادات يومية صحية قابلة للتطبيق في المدرسة والمنزل.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-black text-xl mb-4">🎓</div>
+            <h2 class="text-lg font-extrabold text-slate-900 mb-2">الفئة المستهدفة</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <strong>طلبة المدارس والشباب:</strong> محتوى علمي مبسط وأدوات عملية تناسب المرحلة الدراسية وتساعد على رفع التركيز والتحصيل العلمي.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-black text-xl mb-4">🌟</div>
+            <h2 class="text-lg font-extrabold text-slate-900 mb-2">الخلاصة والرسالة</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              يساعد الموقع على بناء عادات صحية لحياة نشيطة ومتوازنة تجمع بين الغذاء المفيد، الحركة، النوم الكافي، وشرب الماء.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- الخريطة الذهنية التفاعلية (حياتك الصحية) + ميثاق الصحة اليومي -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- الخريطة الذهنية التفاعلية للأركان الأربعة -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-6">
+              <div>
+                <span class="text-xs font-extrabold text-brand-700 bg-brand-50 px-3 py-1 rounded-full">خريطة التوازن الصحي</span>
+                <h2 class="text-2xl font-black text-slate-900 mt-2">أركان حياتك الصحية الأربعة</h2>
+              </div>
+              <span class="text-xs text-slate-500 font-semibold">اضغط على أي ركن لاستعراض التفاصيل</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+              <!-- المحور المركزي -->
+              <div class="sm:col-span-4 flex justify-center">
+                <div class="w-36 h-36 rounded-full bg-gradient-to-br from-brand-700 to-brand-500 text-white flex flex-col items-center justify-center text-center p-4 shadow-lg ring-8 ring-brand-50">
+                  <span class="text-lg font-black leading-snug">حياتك<br />الصحية</span>
+                </div>
+              </div>
+
+              <!-- الفروع الأربعة -->
+              <div class="sm:col-span-8 space-y-3">
+                <button type="button" onclick="selectMindmapPillar('food')" id="pillar-food" class="pillar-card w-full text-right p-4 rounded-2xl border-2 border-brand-600 bg-brand-50/70 flex items-center justify-between transition-all">
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">🥗</span>
+                    <div>
+                      <span class="block font-extrabold text-slate-900">غذاء متوازن</span>
+                      <span class="block text-xs text-slate-600">وجبات غنية بالفيتامينات والطاقة</span>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-brand-700">التغذية ←</span>
+                </button>
+
+                <button type="button" onclick="selectMindmapPillar('sport')" id="pillar-sport" class="pillar-card w-full text-right p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-brand-300 flex items-center justify-between transition-all">
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">🏃‍♂️</span>
+                    <div>
+                      <span class="block font-extrabold text-slate-900">رياضة</span>
+                      <span class="block text-xs text-slate-600">نشاط بدني يومي لتنشيط الدورة الدموية</span>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-slate-500">النشاط ←</span>
+                </button>
+
+                <button type="button" onclick="selectMindmapPillar('sleep')" id="pillar-sleep" class="pillar-card w-full text-right p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-brand-300 flex items-center justify-between transition-all">
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">😴</span>
+                    <div>
+                      <span class="block font-extrabold text-slate-900">نوم كافٍ</span>
+                      <span class="block text-xs text-slate-600">8 ساعات ليلية لتركيز ذهني عالٍ</span>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-slate-500">العادات ←</span>
+                </button>
+
+                <button type="button" onclick="selectMindmapPillar('water')" id="pillar-water" class="pillar-card w-full text-right p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-brand-300 flex items-center justify-between transition-all">
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">💧</span>
+                    <div>
+                      <span class="block font-extrabold text-slate-900">شرب ماء</span>
+                      <span class="block text-xs text-slate-600">ترطيب الجسم بانتظام طوال اليوم</span>
+                    </div>
+                  </div>
+                  <span class="text-xs font-bold text-slate-500">الحاسبة ←</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- صندوق الشرح الديناميكي للركن المختار -->
+            <div id="mindmapDetailBox" class="mt-6 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <p id="mindmapDetailText" class="text-sm font-semibold text-slate-700">
+                🥗 <strong>غذاء متوازن:</strong> احرص على تناول وجبة الإفطار قبل الذهاب للمدرسة لأنها تزود الدماغ بالطاقة اللازمة للفهم والاستيعاب.
+              </p>
+              <button type="button" id="mindmapActionBtn" onclick="navigateTo('nutrition')" class="shrink-0 px-4 py-2 rounded-xl bg-brand-700 text-white text-xs font-bold hover:bg-brand-800 transition-colors">
+                انتقل للقسم
+              </button>
+            </div>
+          </div>
+
+          <!-- ميثاق الطالب الصحي اليومي (Interactive Daily Pledge) -->
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">تحدي اليوم للطلبة</span>
+            <h2 class="text-xl font-black text-slate-900 mt-2 mb-1">ميثاقي الصحي اليومي</h2>
+            <p class="text-xs text-slate-500 mb-5">حدّد المهام الصحية التي أنجزتها اليوم لقياس التزامك:</p>
+
+            <div class="space-y-3" id="pledgeList">
+              <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
+                <input type="checkbox" class="pledge-checkbox w-5 h-5 accent-brand-700 rounded" onchange="updatePledgeProgress()" />
+                <span class="text-sm font-bold text-slate-700">تناولت وجبة إفطار صحية متوازنة</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
+                <input type="checkbox" class="pledge-checkbox w-5 h-5 accent-brand-700 rounded" onchange="updatePledgeProgress()" />
+                <span class="text-sm font-bold text-slate-700">شربت 6 إلى 8 أكواب من الماء النقي</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
+                <input type="checkbox" class="pledge-checkbox w-5 h-5 accent-brand-700 rounded" onchange="updatePledgeProgress()" />
+                <span class="text-sm font-bold text-slate-700">مارست نشاطاً بدنياً لمدة 30 دقيقة</span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors">
+                <input type="checkbox" class="pledge-checkbox w-5 h-5 accent-brand-700 rounded" onchange="updatePledgeProgress()" />
+                <span class="text-sm font-bold text-slate-700">نمت باكراً لمدة 8 ساعات متواصلة</span>
+              </label>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100">
+              <div class="flex justify-between text-xs font-extrabold mb-2">
+                <span class="text-slate-600">نسبة إنجازك اليومي:</span>
+                <span id="pledgePercent" class="text-brand-700">0%</span>
+              </div>
+              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div id="pledgeBar" class="h-full bg-gradient-to-l from-brand-700 to-brand-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <p id="pledgeMessage" class="text-xs font-semibold text-slate-500 mt-3">
+                ابدأ بتحديد أول عادة صحية أنجزتها اليوم!
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- الصفحة 2: التغذية السليمة (HEALTHY NUTRITION)              -->
+    <!-- ========================================================= -->
+    <section id="page-nutrition" class="page-section">
+      <div class="bg-brand-800 text-white py-10 px-4">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">القسم الأول</span>
+          <h1 class="text-3xl font-black mt-2">التغذية السليمة وشرب الماء</h1>
+          <p class="text-brand-100 text-sm sm:text-base mt-1 max-w-2xl">
+            دليلك العملي لتكوين وجبة مدرسية متوازنة وحساب احتياج جسمك اليومي من الماء.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+        <!-- دليل الطبق الصحي المتوازن -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-2">مكونات الطبق الصحي للطالب</h2>
+          <p class="text-sm text-slate-600 mb-6">للحصول على طاقة مستمرة طوال اليوم الدراسي، احرص على تنويع وجبتك لتشمل المجموعات الغذائية الأساسية:</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="text-3xl mb-3">🥦</div>
+              <h3 class="font-extrabold text-emerald-900 mb-1">الخضروات والفواكه (50%)</h3>
+              <p class="text-xs text-emerald-800 leading-relaxed">غنية بالفيتامينات والمعادن والألياف التي تقوي المناعة وتحسن الهضم وتمنحك نضارة وحيوية.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+              <div class="text-3xl mb-3">🍞</div>
+              <h3 class="font-extrabold text-amber-900 mb-1">الحبوب الكاملة (25%)</h3>
+              <p class="text-xs text-amber-800 leading-relaxed">مثل خبز القمح الكامل، الشوفان، والأرز البني؛ تمد الجسم بطاقة بطيئة الامتصاص تمنع الخمول.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-rose-50 border border-rose-200">
+              <div class="text-3xl mb-3">🥚</div>
+              <h3 class="font-extrabold text-rose-900 mb-1">البروتينات الصحية (25%)</h3>
+              <p class="text-xs text-rose-800 leading-relaxed">مثل البيض، البقوليات، الأسماك، والدجاج؛ ضرورية لبناء العضلات وتجديد الخلايا خلال مرحلة النمو.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-sky-50 border border-sky-200">
+              <div class="text-3xl mb-3">🥛</div>
+              <h3 class="font-extrabold text-sky-900 mb-1">الألبان والدهون المفيدة</h3>
+              <p class="text-xs text-sky-800 leading-relaxed">الحليب واللبن مصدر أساسي للكالسيوم لصحة العظام، مع القليل من زيت الزيتون والمكسرات.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- حاسبة احتياج الماء اليومي + متتبع الأكواب التفاعلي -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <span class="text-xs font-extrabold text-sky-700 bg-sky-50 px-3 py-1 rounded-full">أداة تفاعلية</span>
+            <h2 class="text-xl font-black text-slate-900 mt-2 mb-2">حاسبة احتياجك اليومي من الماء</h2>
+            <p class="text-xs text-slate-500 mb-5">أدخل وزنك ومستوى نشاطك لحساب كمية الماء المناسبة لك يومياً:</p>
+
+            <div class="space-y-4">
+              <div>
+                <label for="weightInput" class="block text-xs font-bold text-slate-700 mb-1.5">الوزن بالكيلوغرام (كغم):</label>
+                <input type="number" id="weightInput" value="55" min="20" max="180" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-bold text-slate-800 focus:outline-none focus:border-brand-600" />
+              </div>
+              <div>
+                <label for="activitySelect" class="block text-xs font-bold text-slate-700 mb-1.5">مستوى النشاط البدني اليومي:</label>
+                <select id="activitySelect" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-bold text-slate-800 bg-white focus:outline-none focus:border-brand-600">
+                  <option value="0">نشاط عادي (دراسة ومشي خفيف)</option>
+                  <option value="0.5">نشاط متوسط (حصة رياضة أو تمرين 30 دقيقة)</option>
+                  <option value="1.0">نشاط عالٍ (تمارين رياضية مكثفة أو جو حار)</option>
+                </select>
+              </div>
+              <button type="button" onclick="calculateWaterNeeds()" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow-md transition-colors">
+                احسب احتياجي اليومي
+              </button>
+            </div>
+
+            <div id="waterResultBox" class="mt-5 p-4 rounded-2xl bg-sky-50 border border-sky-200 text-center">
+              <span class="block text-xs font-bold text-sky-800">الكمية الموصى بها لك يومياً:</span>
+              <strong id="waterLitersText" class="block text-2xl font-black text-sky-900 my-1">1.8 لتر</strong>
+              <span id="waterCupsText" class="block text-xs font-semibold text-sky-700">أي ما يعادل تقريباً 8 أكواب (250 مل للكوب)</span>
+            </div>
+          </div>
+
+          <!-- متتبع شرب الماء التفاعلي -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                <h2 class="text-xl font-black text-slate-900">متتبع شرب الماء اليومي</h2>
+                <button type="button" onclick="resetWaterCups()" class="text-xs font-bold text-slate-500 hover:text-rose-600 underline">إعادة تعيين</button>
+              </div>
+              <p class="text-xs text-slate-500 mb-6">اضغط على كل كوب تشربه خلال اليوم لتسجيل تقدمك:</p>
+
+              <div id="cupsGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-3 my-4">
+                <!-- يتم توليد الأكواب بواسطة JavaScript -->
+              </div>
+            </div>
+
+            <div class="mt-6 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex justify-between text-xs font-extrabold mb-2">
+                <span class="text-slate-700">الأكواب المشروبة اليوم: <span id="drunkCount" class="text-sky-700">0</span> / <span id="targetCupsCount">8</span></span>
+                <span id="waterProgressPercent" class="text-sky-700">0%</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                <div id="waterProgressBar" class="h-full bg-sky-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- الصفحة 3: النشاط البدني (PHYSICAL ACTIVITY)                -->
+    <!-- ========================================================= -->
+    <section id="page-fitness" class="page-section">
+      <div class="bg-brand-800 text-white py-10 px-4">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">القسم الثاني</span>
+          <h1 class="text-3xl font-black mt-2">النشاط البدني والتمارين اليومية</h1>
+          <p class="text-brand-100 text-sm sm:text-base mt-1 max-w-2xl">
+            فوائد الرياضة لطلبة المدارس وتمارين بسيطة يمكنك أداؤها في المنزل أو ساحة المدرسة.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+        <!-- فوائد الرياضة للطلبة -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="text-2xl">🧠</span>
+            <h3 class="font-extrabold text-slate-900 mt-3 mb-1">تحسين التركيز والذاكرة</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">النشاط البدني يزيد تدفق الأكسجين إلى الدماغ، مما يعزز القدرة على الفهم والاستيعاب أثناء الحصص الدراسية.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="text-2xl">💪</span>
+            <h3 class="font-extrabold text-slate-900 mt-3 mb-1">تقوية العضلات والعظام</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">تساعد التمارين المنتظمة في مرحلة النمو على بناء جسم قوي وقوام سليم خالٍ من آلام الظهر.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="text-2xl">😊</span>
+            <h3 class="font-extrabold text-slate-900 mt-3 mb-1">تخفيف التوتر وتحسين المزاج</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">تحفز الحركة إفراز هرمونات السعادة وتقلل من قلق الامتحانات والضغوط الدراسية.</p>
+          </div>
+        </div>
+
+        <!-- مؤقت التمرين التفاعلي (30 ثانية) + بطاقات التمارين -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- مؤقت الـ 30 ثانية -->
+          <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg text-center">
+            <span class="text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full">مؤقت التمرين التفاعلي</span>
+            <h2 id="currentExerciseTitle" class="text-xl font-black mt-3">تمرين القفز الخفيف (Jumping Jacks)</h2>
+            <p id="currentExerciseDesc" class="text-xs text-slate-300 mt-1">قف باستقامة واقفز مع فتح القدمين ورفع الذراعين للأعلى ثم العودة.</p>
+
+            <div class="my-7 flex justify-center">
+              <div class="w-40 h-40 rounded-full border-8 border-emerald-500 flex flex-col items-center justify-center bg-slate-950/60 shadow-inner">
+                <span id="timerDisplay" class="text-5xl font-black tracking-wider text-emerald-400">30</span>
+                <span class="text-xs text-slate-400 font-bold mt-1">ثانية</span>
+              </div>
+            </div>
+
+            <div class="flex justify-center gap-3">
+              <button type="button" id="startTimerBtn" onclick="startExerciseTimer()" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-sm transition-colors">
+                ابدأ التمرين
+              </button>
+              <button type="button" onclick="resetExerciseTimer()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition-colors">
+                إعادة
+              </button>
+            </div>
+            <p id="timerStatusMsg" class="text-xs text-emerald-300 font-bold mt-4 min-h-[1.25rem]"></p>
+          </div>
+
+          <!-- قائمة التمارين البسيطة القابلة للاختيار -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <h2 class="text-xl font-black text-slate-900 mb-2">اختر تمريناً لتطبيقه الآن (30 ثانية)</h2>
+            <p class="text-xs text-slate-500 mb-5">انقر على أي تمرين لضبط المؤقت والبدء فوراً:</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button type="button" onclick="selectExercise('تمرين القفز الخفيف (Jumping Jacks)', 'قف باستقامة واقفز مع فتح القدمين ورفع الذراعين للأعلى ثم العودة.')" class="text-right p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-600 hover:bg-brand-50/50 transition-all">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-extrabold text-slate-900">1. القفز الخفيف</span>
+                  <span class="text-xs font-bold bg-brand-100 text-brand-800 px-2.5 py-0.5 rounded-full">إحماء</span>
+                </div>
+                <p class="text-xs text-slate-600">ينشط القلب والعضلات بسرعة خلال 30 ثانية.</p>
+              </button>
+
+              <button type="button" onclick="selectExercise('تمرين القرفصاء (Squats)', 'قف مع مباعدة القدمين بعرض الكتفين وانزل ببطء وكأنك تجلس على كرسي ثم اصعد.')" class="text-right p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-600 hover:bg-brand-50/50 transition-all">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-extrabold text-slate-900">2. تمرين القرفصاء</span>
+                  <span class="text-xs font-bold bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full">قوة</span>
+                </div>
+                <p class="text-xs text-slate-600">يقوي عضلات الساقين ويساعد على التوازن.</p>
+              </button>
+
+              <button type="button" onclick="selectExercise('إطالة الرقبة والكتفين', 'حرّك كتفيك بحركة دائرية للخلف ثم أمل رأسك بلطف يميناً ويساراً لتخفيف إجهاد الدراسة.')" class="text-right p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-600 hover:bg-brand-50/50 transition-all">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-extrabold text-slate-900">3. إطالة الكتفين</span>
+                  <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">مرونة</span>
+                </div>
+                <p class="text-xs text-slate-600">مثالي بعد الجلوس الطويل على مقعد الدراسة.</p>
+              </button>
+
+              <button type="button" onclick="selectExercise('المشي السريع في المكان', 'ارفع ركبتيك بالتناوب مع تحريك الذراعين بنشاط لمدة 30 ثانية متواصلة.')" class="text-right p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-600 hover:bg-brand-50/50 transition-all">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-extrabold text-slate-900">4. المشي السريع</span>
+                  <span class="text-xs font-bold bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">لياقة</span>
+                </div>
+                <p class="text-xs text-slate-600">تمرين آمن وسهل لتجديد النشاط بين الحصص.</p>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- الصفحة 4: العادات الصحية (HEALTHY HABITS)                 -->
+    <!-- ========================================================= -->
+    <section id="page-habits" class="page-section">
+      <div class="bg-brand-800 text-white py-10 px-4">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">القسم الثالث</span>
+          <h1 class="text-3xl font-black mt-2">العادات الصحية: النوم الكافي والنظافة الشخصية</h1>
+          <p class="text-brand-100 text-sm sm:text-base mt-1 max-w-2xl">
+            عادات يومية بسيطة تصنع فارقاً كبيراً في صحتك الجسدية ونشاطك المدرسي.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- بطاقة النوم الكافي -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl">😴</div>
+              <div>
+                <h2 class="text-xl font-black text-slate-900">أهمية النوم الكافي للطلبة</h2>
+                <span class="text-xs font-bold text-indigo-600">المعدل المثالي: 8 إلى 9 ساعات ليلاً</span>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 font-black">✔</span>
+                <span><strong>تثبيت المعلومات:</strong> أثناء النوم العميق يقوم الدماغ بترتيب وتثبيت ما تعلمته خلال اليوم الدراسي.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 font-black">✔</span>
+                <span><strong>النمو السليم:</strong> يُفرز هرمون النمو بشكل أساسي أثناء ساعات النوم الليلي المبكر.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 font-black">✔</span>
+                <span><strong>نصيحة ذهبية:</strong> أوقف استخدام الهاتف والشاشات قبل موعد النوم بـ 30 دقيقة لنوم هادئ ومريح.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- بطاقة النظافة الشخصية -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl">🧼</div>
+              <div>
+                <h2 class="text-xl font-black text-slate-900">النظافة الشخصية والوقاية</h2>
+                <span class="text-xs font-bold text-teal-600">درعك الأول للوقاية من العدوى</span>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 font-black">✔</span>
+                <span><strong>غسل اليدين بانتظام:</strong> بالماء والصابون لمدة 20 ثانية قبل تناول الطعام وبعد العودة من المدرسة.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 font-black">✔</span>
+                <span><strong>صحة الفم والأسنان:</strong> تنظيف الأسنان بالفرشاة والمعجون مرتين يومياً على الأقل صباحاً ومساءً.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 font-black">✔</span>
+                <span><strong>الأدوات الشخصية:</strong> عدم مشاركة زجاجة الماء أو المنشفة مع الآخرين داخل المدرسة.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- حاسبة وقت النوم المثالي للاستيقاظ للمدرسة -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <div class="max-w-2xl">
+            <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">أداة تنظيم الوقت</span>
+            <h2 class="text-xl font-black text-slate-900 mt-2 mb-1">متى يجب أن أنام لأستيقظ بنشاط للمدرسة؟</h2>
+            <p class="text-xs text-slate-500 mb-5">اختر ساعة استيقاظك الصباحية لنقترح عليك أفضل وقت للنوم (بمعدل 8.5 ساعات نوم):</p>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <input type="time" id="wakeTimeInput" value="06:30" class="px-4 py-3 rounded-xl border border-slate-300 font-extrabold text-slate-800 focus:outline-none focus:border-brand-600" />
+              <button type="button" onclick="calculateBedtime()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm transition-colors">
+                احسب موعد النوم المثالي
+              </button>
+            </div>
+
+            <div id="bedtimeResult" class="mt-4 p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-sm font-bold text-indigo-900">
+              ⏰ للاستيقاظ الساعة <strong>06:30 صباحاً</strong> بنشاط، يُنصح بالتوجه للنوم الساعة <strong>10:00 مساءً</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- الصفحة 5: مساعدة واستفسارات (HELP & INQUIRY)              -->
+    <!-- ========================================================= -->
+    <section id="page-help" class="page-section">
+      <div class="bg-brand-800 text-white py-10 px-4">
+        <div class="max-w-7xl mx-auto">
+          <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">القسم الرابع</span>
+          <h1 class="text-3xl font-black mt-2">مساعدة واستفسارات صحية</h1>
+          <p class="text-brand-100 text-sm sm:text-base mt-1 max-w-2xl">
+            إجابات عن أكثر الأسئلة شيوعاً بين الطلبة، بالإضافة إلى نموذج لإرسال استفسارك الصحي.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- الأسئلة الشائعة (Accordion) -->
+          <div class="lg:col-span-6 space-y-4">
+            <h2 class="text-xl font-black text-slate-900 mb-2">الأسئلة الشائعة للطلبة</h2>
+
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+              <button type="button" onclick="toggleFaq(1)" class="w-full text-right p-5 font-extrabold text-slate-900 flex items-center justify-between hover:bg-slate-50">
+                <span>ما أفضل وجبة خفيفة آخذها معي إلى المدرسة؟</span>
+                <span id="faq-icon-1" class="text-brand-700 text-xl">+</span>
+              </button>
+              <div id="faq-body-1" class="hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3 leading-relaxed">
+                سندويش من خبز القمح الكامل مع الجبن أو اللبنة والخيار، مع حبة فاكهة (مثل التفاح أو الموز) وزجاجة ماء، وتجنب رقائق البطاطس والمشروبات الغازية.
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+              <button type="button" onclick="toggleFaq(2)" class="w-full text-right p-5 font-extrabold text-slate-900 flex items-center justify-between hover:bg-slate-50">
+                <span>كيف أتغلب على الشعور بالنعاس أثناء الحصص الصباحية؟</span>
+                <span id="faq-icon-2" class="text-brand-700 text-xl">+</span>
+              </button>
+              <div id="faq-body-2" class="hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3 leading-relaxed">
+                احرص على النوم مبكراً (8 ساعات ليلاً)، ولا تخرج من المنزل دون تناول وجبة إفطار خفيفة، واشرب كوباً من الماء عند الاستيقاظ مباشرة.
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+              <button type="button" onclick="toggleFaq(3)" class="w-full text-right p-5 font-extrabold text-slate-900 flex items-center justify-between hover:bg-slate-50">
+                <span>كم دقيقة أحتاج من الرياضة أسبوعياً؟</span>
+                <span id="faq-icon-3" class="text-brand-700 text-xl">+</span>
+              </button>
+              <div id="faq-body-3" class="hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3 leading-relaxed">
+                توصي منظمة الصحة العالمية بأن يمارس الطلبة والشباب نشاطاً بدنياً معتدلاً إلى قوي لمدة 60 دقيقة يومياً، ويمكن تقسيمها على فترات خلال اليوم.
+              </div>
+            </div>
+          </div>
+
+          <!-- نموذج إرسال استفسار صحي -->
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+            <span class="text-xs font-extrabold text-brand-700 bg-brand-50 px-3 py-1 rounded-full">تواصل معنا</span>
+            <h2 class="text-xl font-black text-slate-900 mt-2 mb-1">أرسل استفسارك الصحي</h2>
+            <p class="text-xs text-slate-500 mb-5">هل لديك سؤال حول التغذية، الرياضة، أو العادات الصحية؟ اكتب رسالتك هنا:</p>
+
+            <form id="healthInquiryForm" onsubmit="submitInquiry(event)" class="space-y-4">
+              <div>
+                <label for="inqName" class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل:</label>
+                <input type="text" id="inqName" placeholder="مثال: سارة أحمد" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-600" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inqGrade" class="block text-xs font-bold text-slate-700 mb-1">الصف الدراسي / الفئة:</label>
+                  <input type="text" id="inqGrade" placeholder="مثال: الصف العاشر" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-600" />
+                </div>
+                <div>
+                  <label for="inqTopic" class="block text-xs font-bold text-slate-700 mb-1">موضوع الاستفسار:</label>
+                  <select id="inqTopic" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-brand-600">
+                    <option value="التغذية السليمة">التغذية السليمة وشرب الماء</option>
+                    <option value="النشاط البدني">النشاط البدني والرياضة</option>
+                    <option value="العادات الصحية">النوم والنظافة الشخصية</option>
+                    <option value="استفسار عام">استفسار صحي عام</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="inqMessage" class="block text-xs font-bold text-slate-700 mb-1">نص الاستفسار:</label>
+                <textarea id="inqMessage" rows="3" placeholder="اكتب سؤالك أو استفسارك بالتفصيل..." required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-600"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-extrabold text-sm shadow-md transition-colors">
+                إرسال الاستفسار الصحي
+              </button>
+            </form>
+
+            <!-- رسالة التأكيد الفورية -->
+            <div id="inquiryFeedback" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-bold leading-relaxed"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- التذييل الرسمي (Footer) بجميع الاعتمادات المطلوبة -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
+        <!-- نبذة عن الموقع -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5 text-white">
+            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            <span class="text-xl font-black">موقع حياتك الصحية</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            منصة توعوية مخصصة لطلبة المدارس والشباب تهدف إلى تعزيز ثقافة التغذية المتوازنة، النشاط البدني، والعادات اليومية الصحية.
+          </p>
+        </div>
+
+        <!-- روابط سريعة -->
+        <div class="md:col-span-3 space-y-2">
+          <h3 class="text-sm font-extrabold text-white mb-3">أقسام البوابة</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li><button type="button" onclick="navigateTo('home')" class="hover:text-emerald-400 transition-colors">الرئيسية</button></li>
+            <li><button type="button" onclick="navigateTo('nutrition')" class="hover:text-emerald-400 transition-colors">التغذية السليمة</button></li>
+            <li><button type="button" onclick="navigateTo('fitness')" class="hover:text-emerald-400 transition-colors">النشاط البدني</button></li>
+            <li><button type="button" onclick="navigateTo('habits')" class="hover:text-emerald-400 transition-colors">العادات الصحية</button></li>
+            <li><button type="button" onclick="navigateTo('help')" class="hover:text-emerald-400 transition-colors">مساعدة واستفسارات</button></li>
+          </ul>
+        </div>
+
+        <!-- بطاقة الاعتمادات الرسمية للمدرسة -->
+        <div class="md:col-span-4 bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+          <h3 class="text-sm font-extrabold text-emerald-400 mb-3">الاعتمادات والإشراف المدرسي</h3>
+          <ul class="space-y-2 text-xs sm:text-sm font-semibold text-slate-200">
+            <li>• <span class="text-slate-400">إعداد الطالبة:</span> لمار عبيدات</li>
+            <li>• <span class="text-slate-400">المعلمة المشرفة:</span> لينا مصاروه</li>
+            <li>• <span class="text-slate-400">مديرة المدرسة:</span> هناء عبيدات</li>
+            <li class="pt-2 mt-2 border-t border-slate-700 text-emerald-300 font-extrabold">
+              المدرسة: مدرسة حرثا الثانوية الشاملة للبنات
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p>© <span id="currentYear"></span> موقع حياتك الصحية — جميع الحقوق محفوظة.</p>
+        <p>صُمّم بعناية لخدمة طلبة المدارس والشباب</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- البرمجة التفاعلية الكاملة لجميع صفحات وأدوات البوابة -->
+  <script>
+    // تعيين السنة الحالية تلقائياً
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // 1. نظام التنقل السلس بين الصفحات الخمس
+    function navigateTo(pageId) {
+      // إخفاء جميع الصفحات وإظهار الصفحة المطلوبة
+      document.querySelectorAll('.page-section').forEach((section) => {
+        section.classList.remove('active');
+      });
+      const targetSection = document.getElementById('page-' + pageId);
+      if (targetSection) {
+        targetSection.classList.add('active');
+      }
+
+      // تحديث حالة الأزرار النشطة في شريط التنقل
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        if (btn.dataset.page === pageId) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // إغلاق قائمة الهاتف إن كانت مفتوحة والعودة لأعلى الصفحة
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenu.classList.toggle('hidden');
+    }
+
+    // 2. تفاعل الخريطة الذهنية في الصفحة الرئيسية
+    const mindmapData = {
+      food: {
+        text: '🥗 <strong>غذاء متوازن:</strong> احرص على تناول وجبة الإفطار قبل الذهاب للمدرسة لأنها تزود الدماغ بالطاقة اللازمة للفهم والاستيعاب.',
+        target: 'nutrition',
+        btnLabel: 'انتقل للتغذية السليمة'
+      },
+      sport: {
+        text: '🏃‍♂️ <strong>رياضة:</strong> خصص 30 دقيقة يومياً للحركة والتمارين البسيطة لتقوية عضلاتك وتنشيط دورتك الدموية.',
+        target: 'fitness',
+        btnLabel: 'انتقل للنشاط البدني'
+      },
+      sleep: {
+        text: '😴 <strong>نوم كافٍ:</strong> النوم المبكر لمدة 8 ساعات ليلاً يساعد على تثبيت المعلومات الدراسية وتجديد طاقة الجسم.',
+        target: 'habits',
+        btnLabel: 'انتقل للعادات الصحية'
+      },
+      water: {
+        text: '💧 <strong>شرب ماء:</strong> احمل معك زجاجة ماء إلى المدرسة واشرب بانتظام للحفاظ على نشاطك وتركيزك الذهني.',
+        target: 'nutrition',
+        btnLabel: 'افتح حاسبة الماء'
+      }
+    };
+
+    function selectMindmapPillar(key) {
+      document.querySelectorAll('.pillar-card').forEach((card) => {
+        card.classList.remove('border-brand-600', 'bg-brand-50/70');
+        card.classList.add('border-slate-200', 'bg-white');
+      });
+      const activeCard = document.getElementById('pillar-' + key);
+      if (activeCard) {
+        activeCard.classList.remove('border-slate-200', 'bg-white');
+        activeCard.classList.add('border-brand-600', 'bg-brand-50/70');
+      }
+
+      const info = mindmapData[key];
+      document.getElementById('mindmapDetailText').innerHTML = info.text;
+      const actionBtn = document.getElementById('mindmapActionBtn');
+      actionBtn.textContent = info.btnLabel;
+      actionBtn.onclick = () => navigateTo(info.target);
+    }
+
+    // 3. ميثاق الطالب الصحي اليومي
+    function updatePledgeProgress() {
+      const checkboxes = document.querySelectorAll('.pledge-checkbox');
+      const total = checkboxes.length;
+      let checkedCount = 0;
+      checkboxes.forEach((cb) => {
+        if (cb.checked) checkedCount++;
+      });
+
+      const percent = Math.round((checkedCount / total) * 100);
+      document.getElementById('pledgePercent').textContent = percent + '%';
+      document.getElementById('pledgeBar').style.width = percent + '%';
+
+      const msgEl = document.getElementById('pledgeMessage');
+      if (checkedCount === 0) {
+        msgEl.textContent = 'ابدأ بتحديد أول عادة صحية أنجزتها اليوم!';
+      } else if (checkedCount < total) {
+        msgEl.textContent = `أحسنت! أنجزت ${checkedCount} من ${total} عادات صحية، استمر!`;
+      } else {
+        msgEl.textContent = '🎉 رائع جداً! لقد أتممت جميع عاداتك الصحية لهذا اليوم بنجاح!';
+      }
+    }
+
+    // 4. حاسبة ومتتبع الماء اليومي (صفحة التغذية السليمة)
+    let targetCups = 8;
+    let drunkCups = 0;
+
+    function renderWaterCups() {
+      const grid = document.getElementById('cupsGrid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= targetCups; i++) {
+        const isFilled = i <= drunkCups;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `cup-btn p-3 rounded-2xl border-2 flex flex-col items-center justify-center gap-1 ${
+          isFilled
+            ? 'bg-sky-500 border-sky-600 text-white shadow-md'
+            : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-sky-300'
+        }`;
+        btn.innerHTML = `
+          <span class="text-xl">${isFilled ? '💧' : '🥛'}</span>
+          <span class="text-[11px] font-extrabold">كوب ${i}</span>
+        `;
+        btn.onclick = () => {
+          drunkCups = (drunkCups === i) ? i - 1 : i;
+          renderWaterCups();
+        };
+        grid.appendChild(btn);
+      }
+
+      document.getElementById('drunkCount').textContent = drunkCups;
+      document.getElementById('targetCupsCount').textContent = targetCups;
+      const pct = Math.min(100, Math.round((drunkCups / targetCups) * 100));
+      document.getElementById('waterProgressPercent').textContent = pct + '%';
+      document.getElementById('waterProgressBar').style.width = pct + '%';
+    }
+
+    function calculateWaterNeeds() {
+      const weight = parseFloat(document.getElementById('weightInput').value) || 55;
+      const extra = parseFloat(document.getElementById('activitySelect').value) || 0;
+      // المعادلة التقريبية: 33 مل لكل كغم + إضافة النشاط البدني
+      const liters = Math.max(1.2, ((weight * 0.033) + extra)).toFixed(1);
+      targetCups = Math.max(5, Math.min(16, Math.round((liters * 1000) / 250)));
+      if (drunkCups > targetCups) drunkCups = targetCups;
+
+      document.getElementById('waterLitersText').textContent = liters + ' لتر';
+      document.getElementById('waterCupsText').textContent = `أي ما يعادل تقريباً ${targetCups} أكواب (250 مل للكوب)`;
+      renderWaterCups();
+    }
+
+    function resetWaterCups() {
+      drunkCups = 0;
+      renderWaterCups();
+    }
+
+    // تهيئة الأكواب عند التحميل
+    renderWaterCups();
+
+    // 5. مؤقت التمرين التفاعلي (30 ثانية)
+    let timerSeconds = 30;
+    let timerInterval = null;
+
+    function selectExercise(title, desc) {
+      resetExerciseTimer();
+      document.getElementById('currentExerciseTitle').textContent = title;
+      document.getElementById('currentExerciseDesc').textContent = desc;
+      document.getElementById('timerStatusMsg').textContent = 'جاهز للبدء! اضغط على "ابدأ التمرين".';
+    }
+
+    function startExerciseTimer() {
+      if (timerInterval) return;
+      const startBtn = document.getElementById('startTimerBtn');
+      const statusMsg = document.getElementById('timerStatusMsg');
+      startBtn.textContent = 'جاري التمرين...';
+      statusMsg.textContent = 'استمر بالحركة بانتظام وتنفس بعمق!';
+
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        document.getElementById('timerDisplay').textContent = timerSeconds;
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          startBtn.textContent = 'ابدأ التمرين';
+          statusMsg.textContent = '🎉 أحسنت! أتممت 30 ثانية من التمرين بنجاح!';
+          timerSeconds = 30;
+        }
+      }, 1000);
+    }
+
+    function resetExerciseTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 30;
+      document.getElementById('timerDisplay').textContent = '30';
+      document.getElementById('startTimerBtn').textContent = 'ابدأ التمرين';
+      document.getElementById('timerStatusMsg').textContent = '';
+    }
+
+    // 6. حاسبة موعد النوم المثالي (صفحة العادات الصحية)
+    function calculateBedtime() {
+      const wakeVal = document.getElementById('wakeTimeInput').value;
+      if (!wakeVal) return;
+      const [h, m] = wakeVal.split(':').map(Number);
+      let totalMinutes = h * 60 + m - (8 * 60 + 30); // طرح 8 ساعات ونصف
+      if (totalMinutes < 0) totalMinutes += 24 * 60;
+
+      const bedH = Math.floor(totalMinutes / 60);
+      const bedM = totalMinutes % 60;
+      const period = bedH >= 12 ? 'مساءً' : 'صباحاً';
+      const displayH = ((bedH + 11) % 12) + 1;
+      const formattedBed = `${String(displayH).padStart(2, '0')}:${String(bedM).padStart(2, '0')} ${period}`;
+
+      document.getElementById('bedtimeResult').innerHTML =
+        `⏰ للاستيقاظ الساعة <strong>${wakeVal}</strong> بنشاط وتركيز، يُنصح بالتوجه للنوم الساعة <strong>${formattedBed}</strong>.`;
+    }
+
+    // 7. الأسئلة الشائعة ونموذج الاستفسار الصحي
+    function toggleFaq(id) {
+      const body = document.getElementById('faq-body-' + id);
+      const icon = document.getElementById('faq-icon-' + id);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    function submitInquiry(event) {
+      event.preventDefault();
+      const name = document.getElementById('inqName').value.trim();
+      const topic = document.getElementById('inqTopic').value;
+      const feedback = document.getElementById('inquiryFeedback');
+
+      feedback.classList.remove('hidden');
+      feedback.innerHTML = `✅ شكراً لك يا <strong>${name}</strong>! تم تسجيل استفسارك حول قسم <strong>(${topic})</strong> بنجاح. تذكّر دائماً أن الالتزام بالغذاء المتوازن وشرب الماء والنوم الكافي هو أساس صحتك.`;
+      document.getElementById('healthInquiryForm').reset();
+    }
+  </script>
+</body>
+</html>
